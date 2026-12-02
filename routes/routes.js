@@ -190,7 +190,7 @@ router.get('/posts/:slug', async (req, res) => {
 //module.exports = router;
 
 var Companyy = require('../middleware/model.js');
-
+/*
 app.get('/address/:address', loggedIn, async function(req, res){
 Companyy.findOne({'address': req.params.address}) //company.name depends upon the schema you set.
  .then(function(data){
@@ -210,8 +210,26 @@ Companyy.findOne({'address': req.params.address}) //company.name depends upon th
  });
 });
 
+*/
+
+app.get('/address/:address', loggedIn, async function(req, res){
+Companyy.findOne({'address': req.params.address}) //company.name depends upon the schema you set.
+ .then(function(address){
+   if (address) {
+  //  return res.send({success: true, data: address}); //return company as an object containing the queried company document.
+ res.render('address.ejs', { 'address' : 'address' });
 
 
+
+
+   } else { 
+    return res.send({success: false, error: 'Company not found'});
+   }
+ })
+ .catch(function(err){
+  if (err) res.send({success: false, error: err}); 
+ });
+});
 
 
  
