@@ -216,7 +216,7 @@ Companyy.findOne({'address': req.params.address}) //company.name depends upon th
      .then(data => {
    if (data) {
   //  return res.send({success: true, data: data}); //return company as an object containing the queried company document.
- res.render('address.ejs', { 'data' : 'items' });
+ res.render('address.ejs', { 'items' : 'data' });
 
 
 
