@@ -213,17 +213,17 @@ Companyy.findOne({'address': req.params.address}) //company.name depends upon th
 
 app.get('/addresss/:address', loggedIn, async function(req, res){
 Companyy.findOne({'address': req.params.address}) //company.name depends upon the schema you set.
- .then(data => {
+     .then(data => {
    if (data) {
   //  return res.send({success: true, data: data}); //return company as an object containing the queried company document.
- res.render('address.ejs', { 'address' : 'address' });
+ res.render('address.ejs', { 'data' : 'items' });
 
 
 
 
    } else { 
     return res.send({success: false, error: 'Company not found'});
-   }
+   })
  })
  .catch(function(err){
   if (err) res.send({success: false, error: err}); 
