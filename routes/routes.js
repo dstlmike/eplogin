@@ -223,7 +223,7 @@ Companyy.findOne({'address': req.params.address}) //company.name depends upon th
 
    } else { 
     return res.send({success: false, error: 'Company not found'});
-   })
+   }
  })
  .catch(function(err){
   if (err) res.send({success: false, error: err}); 
